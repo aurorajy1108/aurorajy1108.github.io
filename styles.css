@@ -392,6 +392,7 @@ a.research-image:hover img {
 .project-heading h3 {
   font-size: 1.62rem;
   font-weight: 400;
+  -webkit-text-stroke: 0.012em currentColor;
 }
 
 .compact-row h3,
