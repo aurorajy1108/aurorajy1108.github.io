@@ -385,14 +385,13 @@ a.research-image:hover img {
   margin: 0;
   letter-spacing: 0;
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 400;
+  -webkit-text-stroke: 0.012em currentColor;
   line-height: 1.22;
 }
 
 .project-heading h3 {
   font-size: 1.62rem;
-  font-weight: 400;
-  -webkit-text-stroke: 0.012em currentColor;
 }
 
 .compact-row h3,
