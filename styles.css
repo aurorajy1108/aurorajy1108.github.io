@@ -283,7 +283,7 @@ img {
 
 .paper-links a {
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .profile-links .icon-link {
@@ -391,6 +391,7 @@ a.research-image:hover img {
 
 .project-heading h3 {
   font-size: 1.62rem;
+  font-weight: 400;
 }
 
 .compact-row h3,
@@ -421,6 +422,21 @@ a.research-image:hover img {
 .project-body > p {
   margin: 0;
   line-height: 1.55;
+}
+
+.project-body .model-reports {
+  margin-top: 0.65rem;
+  font-size: 0.95rem;
+}
+
+.repo-stats {
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.repo-stats a {
+  color: inherit;
 }
 
 .project-body .author-list {
