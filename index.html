@@ -159,7 +159,7 @@
             <a href="https://github.com/xlang-ai/OSWorld-V2" target="_blank" rel="noreferrer">Code</a>
           </div>
           <div class="repo-stats">
-            <a href="https://github.com/xlang-ai/OSWorld-V2/stargazers" target="_blank" rel="noreferrer" title="OSWorld-V2 repository, December 2026">480+ stars</a>
+            <a id="osworld-stars" href="https://github.com/xlang-ai/OSWorld-V2/stargazers" target="_blank" rel="noreferrer" title="OSWorld-V2 on GitHub">GitHub stars</a>
           </div>
         </div>
       </article>
@@ -388,6 +388,31 @@
     document.querySelectorAll(".nav-menu a").forEach((link) => {
       link.addEventListener("click", () => link.closest("details").removeAttribute("open"));
     });
+
+    const starLink = document.getElementById("osworld-stars");
+    const refreshInterval = 5 * 60 * 1000;
+    let nextRefresh = 0;
+
+    async function refreshStars() {
+      if (document.hidden || Date.now() < nextRefresh) return;
+      nextRefresh = Date.now() + refreshInterval;
+      try {
+        const response = await fetch("https://api.github.com/repos/xlang-ai/OSWorld-V2", {
+          referrerPolicy: "no-referrer"
+        });
+        if (!response.ok) return;
+        const { stargazers_count: count } = await response.json();
+        if (Number.isSafeInteger(count) && count >= 0) {
+          starLink.textContent = `${count.toLocaleString("en-US")} ${count === 1 ? "star" : "stars"}`;
+        }
+      } catch {
+        // Keep the last count or the original GitHub link when offline.
+      }
+    }
+
+    refreshStars();
+    setInterval(refreshStars, refreshInterval);
+    document.addEventListener("visibilitychange", refreshStars);
   </script>
 </body>
 </html>
