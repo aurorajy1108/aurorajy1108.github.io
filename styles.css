@@ -424,7 +424,8 @@ a.research-image:hover img {
   line-height: 1.55;
 }
 
-.project-body .model-reports {
+.project-body .model-reports,
+.project-body .dataset-stats {
   margin-top: 0.65rem;
   font-size: 0.95rem;
 }
@@ -436,35 +437,17 @@ a.research-image:hover img {
 
 .paper-links .repo-stars {
   display: inline-flex;
-  align-items: stretch;
-  border: 1px solid #d0d7de;
-  border-radius: 4px;
-  background: #fff;
-  color: #1f2328;
-  overflow: hidden;
-  font: 600 12px/20px var(--sans);
+  min-width: 87px;
+  font-size: 0.8rem;
+}
+
+.repo-stars:hover {
+  filter: brightness(1.07);
+}
+
+.dataset-stats strong {
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  text-decoration: none;
-}
-
-.repo-stars span {
-  padding: 0 6px;
-}
-
-.repo-stars span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #f6f8fa;
-  border-right: 1px solid #d0d7de;
-}
-
-.repo-stars:hover span:first-child {
-  background: #eaeef2;
-}
-
-.repo-stars:hover #osworld-star-count {
-  color: #0969da;
 }
 
 .project-body .author-list {
