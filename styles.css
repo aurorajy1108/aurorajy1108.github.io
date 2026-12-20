@@ -424,10 +424,12 @@ a.research-image:hover img {
   line-height: 1.55;
 }
 
-.project-body .model-reports,
-.project-body .dataset-stats {
-  margin-top: 0.65rem;
-  font-size: 0.95rem;
+.project-media .model-reports,
+.project-media .dataset-stats {
+  margin: 0.7rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .paper-links.osworld-links {
@@ -445,8 +447,13 @@ a.research-image:hover img {
   filter: brightness(1.07);
 }
 
+.model-reports a,
+.dataset-stats a,
 .dataset-stats strong {
   white-space: nowrap;
+}
+
+.dataset-stats strong {
   font-variant-numeric: tabular-nums;
 }
 
