@@ -424,12 +424,33 @@ a.research-image:hover img {
   line-height: 1.55;
 }
 
-.project-media .model-reports,
-.project-media .dataset-stats {
-  margin: 0.7rem 0 0;
-  font-size: 0.875rem;
-  line-height: 1.45;
+.osworld {
+  grid-template-areas: "media heading" "media body" "media reports";
+  grid-template-rows: auto auto 1fr;
+}
+
+.model-reports {
+  grid-area: reports;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
   text-wrap: pretty;
+}
+
+.dataset-stats {
+  margin: 1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dataset-stats strong {
+  display: block;
+  margin: 0.12rem 0;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .paper-links.osworld-links {
@@ -448,13 +469,8 @@ a.research-image:hover img {
 }
 
 .model-reports a,
-.dataset-stats a,
-.dataset-stats strong {
+.dataset-stats a {
   white-space: nowrap;
-}
-
-.dataset-stats strong {
-  font-variant-numeric: tabular-nums;
 }
 
 .project-body .author-list {
@@ -637,6 +653,14 @@ a.research-image:hover img {
     gap: 1.2rem;
   }
 
+  .osworld {
+    row-gap: 0.8rem;
+  }
+
+  .dataset-stats strong {
+    font-size: 1rem;
+  }
+
   .research-image {
     width: 180px;
     height: 118px;
@@ -658,6 +682,16 @@ a.research-image:hover img {
 
   .nav-menu {
     display: block;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 960px) {
+  .osworld {
+    grid-template-areas: "media heading" "media body" "reports reports";
+  }
+
+  .osworld .author-list {
+    line-height: 1.45;
   }
 }
 
@@ -689,6 +723,10 @@ a.research-image:hover img {
     grid-template-areas: "heading" "body" "media";
     gap: 0.9rem;
     padding: 1.8rem 0;
+  }
+
+  .osworld {
+    grid-template-areas: "heading" "body" "media" "reports";
   }
 
   .research-image {
