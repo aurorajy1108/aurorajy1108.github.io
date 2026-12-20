@@ -68,7 +68,7 @@
         </p>
 
         <p>
-          I study how to build reliable AI agents that learn through interaction, and how to evaluate and verify their work. My interests include computer-use agents, AI for mathematics, and reinforcement learning.
+          I study how to build reliable AI agents that learn through interaction, and how to evaluate and verify their work. My interests include multi-agent systems, computer-use agents, AI for mathematics, and reinforcement learning.
         </p>
 
         <p>
@@ -159,7 +159,7 @@
             <a href="https://github.com/xlang-ai/OSWorld-V2" target="_blank" rel="noreferrer">Code</a>
           </div>
           <div class="repo-stats">
-            <a id="osworld-stars" href="https://github.com/xlang-ai/OSWorld-V2/stargazers" target="_blank" rel="noreferrer" title="OSWorld-V2 on GitHub">GitHub stars</a>
+            <a id="osworld-stars" href="https://github.com/xlang-ai/OSWorld-V2/stargazers" target="_blank" rel="noreferrer" title="OSWorld-V2 on GitHub · Last checked 2026-12-20"><span aria-hidden="true">★ </span><span id="osworld-star-count">489 GitHub stars</span></a>
           </div>
         </div>
       </article>
@@ -390,23 +390,41 @@
     });
 
     const starLink = document.getElementById("osworld-stars");
-    const refreshInterval = 5 * 60 * 1000;
+    const starCount = document.getElementById("osworld-star-count");
+    const starCacheKey = "xlang-ai/OSWorld-V2:stars";
+    const refreshInterval = 2 * 60 * 1000;
     let nextRefresh = 0;
+
+    function displayStars(count, checkedAt) {
+      if (!Number.isSafeInteger(count) || count < 0 || !Number.isFinite(checkedAt)) return;
+      starCount.textContent = `${count.toLocaleString("en-US")} GitHub ${count === 1 ? "star" : "stars"}`;
+      starLink.title = `OSWorld-V2 on GitHub · Last checked ${new Date(checkedAt).toLocaleString()}`;
+    }
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(starCacheKey));
+      if (cached) displayStars(cached.count, cached.checkedAt);
+    } catch {
+      // The HTML includes a verified count for browsers without storage or JavaScript.
+    }
 
     async function refreshStars() {
       if (document.hidden || Date.now() < nextRefresh) return;
       nextRefresh = Date.now() + refreshInterval;
       try {
         const response = await fetch("https://api.github.com/repos/xlang-ai/OSWorld-V2", {
+          cache: "no-store",
           referrerPolicy: "no-referrer"
         });
         if (!response.ok) return;
         const { stargazers_count: count } = await response.json();
         if (Number.isSafeInteger(count) && count >= 0) {
-          starLink.textContent = `${count.toLocaleString("en-US")} ${count === 1 ? "star" : "stars"}`;
+          const checkedAt = Date.now();
+          displayStars(count, checkedAt);
+          localStorage.setItem(starCacheKey, JSON.stringify({ count, checkedAt }));
         }
       } catch {
-        // Keep the last count or the original GitHub link when offline.
+        // Keep the most recent count even when GitHub or local storage is unavailable.
       }
     }
 
